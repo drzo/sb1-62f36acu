@@ -1,0 +1,59 @@
+paths:
+  /ymm/config:
+    get:
+      summary: Get YMM configuration
+      operationId: getYMMConfig
+      responses:
+        '200':
+          description: YMM configuration
+          content:
+            application/json:
+              schema:
+                $ref: '../../schemas/integrations/ymm.yaml#/components/schemas/YMMConfig'
+    
+    post:
+      summary: Update YMM configuration
+      operationId: updateYMMConfig
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../../schemas/integrations/ymm.yaml#/components/schemas/YMMConfig'
+      responses:
+        '200':
+          description: YMM configuration updated successfully
+
+  /ymm/makes:
+    get:
+      summary: List makes
+      operationId: listMakes
+      responses:
+        '200':
+          description: List of makes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../../schemas/integrations/ymm.yaml#/components/schemas/YMMMake'
+
+  /ymm/models:
+    get:
+      summary: List models
+      operationId: listModels
+      parameters:
+        - name: make_id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of models
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../../schemas/integrations/ymm.yaml#/components/schemas/YMMModel'

@@ -1,0 +1,49 @@
+components:
+  schemas:
+    ClientMeta:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        client_id:
+          type: string
+          format: uuid
+        key:
+          type: string
+        value:
+          type: object
+          additionalProperties: true
+
+    Config:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        value:
+          type: object
+          additionalProperties: true
+        scope:
+          type: string
+          enum: [system, client, channel]
+
+    Connector:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [erp, ecommerce, marketplace]
+        name:
+          type: string
+        config:
+          type: object
+          additionalProperties: true
+        status:
+          type: string
+          enum: [active, inactive]

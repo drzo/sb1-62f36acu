@@ -1,0 +1,66 @@
+paths:
+  /channel_customers:
+    get:
+      summary: List channel customers
+      operationId: listChannelCustomers
+      parameters:
+        - name: channel_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of channel customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/channel_management.yaml#/components/schemas/ChannelCustomer'
+
+  /channel_orders:
+    get:
+      summary: List channel orders
+      operationId: listChannelOrders
+      parameters:
+        - name: channel_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, processing, completed, cancelled]
+      responses:
+        '200':
+          description: List of channel orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/channel_management.yaml#/components/schemas/ChannelOrder'
+
+  /channel_meta:
+    get:
+      summary: Get channel metadata
+      operationId: getChannelMeta
+      parameters:
+        - name: channel_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Channel metadata
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/channel_management.yaml#/components/schemas/ChannelMeta'

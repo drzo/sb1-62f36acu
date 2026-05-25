@@ -1,0 +1,29 @@
+components:
+  schemas:
+    ChannelWebhook:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        event_type:
+          type: string
+          enum: [order.created, order.updated, product.updated, inventory.updated]
+        url:
+          type: string
+          format: uri
+        headers:
+          type: object
+          additionalProperties:
+            type: string
+        secret:
+          type: string
+        status:
+          type: string
+          enum: [active, inactive]
+        created_at:
+          type: string
+          format: date-time

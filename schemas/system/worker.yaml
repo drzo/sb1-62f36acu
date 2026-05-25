@@ -1,0 +1,63 @@
+components:
+  schemas:
+    Worker:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [sync, import, export, report]
+        status:
+          type: string
+          enum: [idle, processing, error]
+        current_job:
+          $ref: '#/components/schemas/WorkerJob'
+        last_heartbeat:
+          type: string
+          format: date-time
+        stats:
+          type: object
+          properties:
+            jobs_processed:
+              type: integer
+            errors:
+              type: integer
+            uptime:
+              type: integer
+
+    WorkerJob:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [sync, import, export, report]
+        status:
+          type: string
+          enum: [queued, processing, completed, failed]
+        priority:
+          type: integer
+        payload:
+          type: object
+          additionalProperties: true
+        progress:
+          type: integer
+          minimum: 0
+          maximum: 100
+        result:
+          type: object
+        error:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        started_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time

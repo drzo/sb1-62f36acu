@@ -1,0 +1,27 @@
+components:
+  schemas:
+    SystemAudit:
+      type: object
+      properties:
+        storage_code:
+          type: string
+        id:
+          type: integer
+          format: int64
+        sku:
+          type: string
+        crud:
+          type: string
+          enum: [create, read, update, delete]
+        channel_id:
+          type: string
+        source_id:
+          type: string
+    
+    SystemAudits:
+      type: object
+      properties:
+        system_audits:
+          type: array
+          items:
+            $ref: '#/components/schemas/SystemAudit'

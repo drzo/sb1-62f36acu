@@ -1,0 +1,37 @@
+paths:
+  /role_users:
+    get:
+      summary: List role users
+      operationId: listRoleUsers
+      parameters:
+        - name: role_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of role users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/role_users.yaml#/components/schemas/RoleUser'
+    
+    post:
+      summary: Create role user
+      operationId: createRoleUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/role_users.yaml#/components/schemas/RoleUser'
+      responses:
+        '201':
+          description: Role user created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/role_users.yaml#/components/schemas/RoleUser'

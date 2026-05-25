@@ -1,0 +1,434 @@
+openapi: 3.1.0
+info:
+  title: Stock2Shop API
+  version: '1.0.0'
+  description: |
+    Stock2Shop API for inventory management, order processing, and product synchronization.
+  contact:
+    name: Stock2Shop Support
+    url: https://www.stock2shop.com
+    email: support@stock2shop.com
+
+servers:
+  - url: https://app.stock2shop.com/v1
+    description: Production API Server
+
+security:
+  - bearerAuth: []
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+paths:
+  # Authentication
+  /auth/token:
+    post:
+      summary: Authenticate and get access token
+      operationId: getAuthToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required:
+                - username
+                - password
+      responses:
+        '200':
+          description: Successful authentication
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  expires_at:
+                    type: string
+                    format: date-time
+
+  # Cart
+  /cart:
+    get:
+      summary: Get current cart
+      operationId: getCart
+      responses:
+        '200':
+          description: Current cart
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+    
+    post:
+      summary: Create new cart
+      operationId: createCart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Cart'
+      responses:
+        '201':
+          description: Cart created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+
+  # Channel Collections
+  /channel_collections:
+    get:
+      summary: List channel collections
+      operationId: listChannelCollections
+      parameters:
+        - name: channel_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of collections
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChannelCollection'
+
+  # Meta Templates
+  /meta_template:
+    get:
+      summary: List meta templates
+      operationId: listMetaTemplates
+      responses:
+        '200':
+          description: List of meta templates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MetaTemplate'
+
+  # Rules
+  /rules:
+    get:
+      summary: List rules
+      operationId: listRules
+      responses:
+        '200':
+          description: List of rules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rule'
+
+  # Sales Rules
+  /salesrules:
+    get:
+      summary: List sales rules
+      operationId: listSalesRules
+      responses:
+        '200':
+          description: List of sales rules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SalesRule'
+
+  # Worker
+  /worker:
+    get:
+      summary: List workers
+      operationId: listWorkers
+      responses:
+        '200':
+          description: List of workers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Worker'
+
+  # Tasks
+  /tasks:
+    get:
+      summary: List tasks
+      operationId: listTasks
+      responses:
+        '200':
+          description: List of tasks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+
+  # Segments
+  /segments:
+    get:
+      summary: List segments
+      operationId: listSegments
+      responses:
+        '200':
+          description: List of segments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Segment'
+
+  # Storage
+  /storage_images:
+    post:
+      summary: Upload image
+      operationId: uploadImage
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '201':
+          description: Image uploaded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StorageImage'
+
+  # Settings
+  /settings:
+    get:
+      summary: List settings
+      operationId: listSettings
+      responses:
+        '200':
+          description: List of settings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Setting'
+
+  # Notifications
+  /notifications:
+    get:
+      summary: List notifications
+      operationId: listNotifications
+      responses:
+        '200':
+          description: List of notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notification'
+
+components:
+  schemas:
+    Cart:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItem'
+        total:
+          type: number
+          format: float
+
+    CartItem:
+      type: object
+      properties:
+        product_id:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+        price:
+          type: number
+          format: float
+
+    ChannelCollection:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+
+    MetaTemplate:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        fields:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              type:
+                type: string
+
+    Rule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        conditions:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              operator:
+                type: string
+              value:
+                type: object
+
+    SalesRule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+          enum: [cart_price, catalog_price]
+        discount:
+          type: object
+          properties:
+            type:
+              type: string
+              enum: [percentage, fixed]
+            value:
+              type: number
+
+    Worker:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [sync, import, export]
+        status:
+          type: string
+          enum: [idle, busy, error]
+
+    Task:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        status:
+          type: string
+          enum: [pending, in_progress, completed]
+
+    Segment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        criteria:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              operator:
+                type: string
+              value:
+                type: object
+
+    StorageImage:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        url:
+          type: string
+          format: uri
+        metadata:
+          type: object
+
+    Setting:
+      type: object
+      properties:
+        key:
+          type: string
+        value:
+          type: object
+        scope:
+          type: string
+          enum: [system, user, channel]
+
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        message:
+          type: string
+        type:
+          type: string
+          enum: [info, warning, error]
+        read:
+          type: boolean

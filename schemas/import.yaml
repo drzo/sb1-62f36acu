@@ -1,0 +1,38 @@
+components:
+  schemas:
+    ImportJob:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [products, orders, customers]
+        source:
+          type: string
+          format: uri
+        mapping:
+          type: object
+          additionalProperties:
+            type: string
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        results:
+          type: object
+          properties:
+            total:
+              type: integer
+            success:
+              type: integer
+            errors:
+              type: array
+              items:
+                type: string
+        created_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time

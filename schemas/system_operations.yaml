@@ -1,0 +1,74 @@
+components:
+  schemas:
+    ExportJob:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [products, orders, customers]
+        format:
+          type: string
+          enum: [csv, json, xml]
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        url:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time
+
+    ImportJob:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [products, orders, customers]
+        source:
+          type: string
+          format: uri
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        results:
+          type: object
+          properties:
+            total:
+              type: integer
+            success:
+              type: integer
+            errors:
+              type: array
+              items:
+                type: string
+        created_at:
+          type: string
+          format: date-time
+
+    QueueItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [sync, import, export]
+        priority:
+          type: integer
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        data:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time

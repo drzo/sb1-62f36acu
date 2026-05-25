@@ -1,0 +1,9 @@
+components:
+  schemas:
+    AuthorizeLink:
+      type: object
+      properties:
+        authorization_url:
+          type: string
+          description: OAuth2 authorization URL
+          format: uri

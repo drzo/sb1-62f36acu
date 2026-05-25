@@ -1,0 +1,42 @@
+components:
+  schemas:
+    Task:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+          enum: [sync, review, approval, custom]
+        status:
+          type: string
+          enum: [pending, in_progress, completed, cancelled]
+        priority:
+          type: string
+          enum: [low, medium, high]
+        assignee:
+          type: string
+          format: uuid
+        due_date:
+          type: string
+          format: date-time
+        related_entity:
+          type: object
+          properties:
+            type:
+              type: string
+              enum: [product, order, customer]
+            id:
+              type: string
+              format: uuid
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time

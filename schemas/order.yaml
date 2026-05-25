@@ -1,0 +1,61 @@
+components:
+  schemas:
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        customer_id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, processing, completed, cancelled]
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+        billing_address:
+          $ref: './customer.yaml#/components/schemas/Address'
+        shipping_address:
+          $ref: './customer.yaml#/components/schemas/Address'
+        total:
+          type: number
+          format: float
+        tax:
+          type: number
+          format: float
+        shipping_cost:
+          type: number
+          format: float
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    OrderItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        product_id:
+          type: string
+          format: uuid
+        sku:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+        price:
+          type: number
+          format: float
+        tax:
+          type: number
+          format: float

@@ -1,0 +1,64 @@
+components:
+  schemas:
+    ChannelCustomer:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        external_id:
+          type: string
+        customer_data:
+          type: object
+          additionalProperties: true
+        sync_status:
+          type: string
+          enum: [pending, synced, error]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    ChannelOrder:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        external_id:
+          type: string
+        order_data:
+          type: object
+          additionalProperties: true
+        status:
+          type: string
+          enum: [pending, processing, completed, cancelled]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    ChannelMeta:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        key:
+          type: string
+        value:
+          type: object
+          additionalProperties: true

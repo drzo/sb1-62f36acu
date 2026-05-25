@@ -1,0 +1,43 @@
+{
+  "name": "stock2shop-api",
+  "version": "1.0.0",
+  "description": "Stock2Shop API for inventory management and order processing",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "vitest",
+    "lint": "eslint src/**/*.js",
+    "format": "prettier --write 'src/**/*.js'",
+    "migrate": "node src/database/migrations/run.js",
+    "postinstall": "echo 'Dependencies installed successfully'"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "esm": "^3.2.25",
+    "express": "^4.22.2",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^7.2.0",
+    "hpp": "^0.2.3",
+    "jsonwebtoken": "^9.0.3",
+    "knex": "^3.2.10",
+    "morgan": "^1.10.1",
+    "pg": "^8.21.0",
+    "product": "^1.2.2",
+    "routes": "^2.1.0",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^9.0.1",
+    "winston": "^3.19.0",
+    "yamljs": "^0.3.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.8.3",
+    "vitest": "^0.34.6"
+  }
+}

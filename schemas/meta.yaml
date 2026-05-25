@@ -1,0 +1,51 @@
+components:
+  schemas:
+    Meta:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        entity_type:
+          type: string
+          enum: [product, customer, channel, source, user]
+        entity_id:
+          type: string
+          format: uuid
+        key:
+          type: string
+        value:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    MetaTemplate:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        entity_type:
+          type: string
+          enum: [product, customer, channel, source, user]
+        fields:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              type:
+                type: string
+                enum: [string, number, boolean, object, array]
+              required:
+                type: boolean
+              default_value:
+                type: object

@@ -1,0 +1,80 @@
+components:
+  schemas:
+    SalesRule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+          enum: [cart_price, catalog_price]
+        conditions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SalesRuleCondition'
+        actions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SalesRuleAction'
+        priority:
+          type: integer
+        status:
+          type: string
+          enum: [active, inactive]
+        valid_from:
+          type: string
+          format: date-time
+        valid_to:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+
+    SalesRuleCondition:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [cart_total, product_attribute, customer_group]
+        operator:
+          type: string
+          enum: [eq, gt, lt, in]
+        value:
+          type: object
+
+    SalesRuleAction:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [percent_discount, fixed_discount, fixed_price]
+        value:
+          type: number
+
+    SalesRuleCoupon:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        sales_rule_id:
+          type: string
+          format: uuid
+        usage_limit:
+          type: integer
+        usage_count:
+          type: integer
+        status:
+          type: string
+          enum: [active, inactive]
+        expires_at:
+          type: string
+          format: date-time

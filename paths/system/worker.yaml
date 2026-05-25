@@ -1,0 +1,49 @@
+paths:
+  /worker:
+    get:
+      summary: List workers
+      operationId: listWorkers
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [sync, import, export, report]
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [idle, processing, error]
+      responses:
+        '200':
+          description: List of workers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../../schemas/system/worker.yaml#/components/schemas/Worker'
+
+  /worker/jobs:
+    get:
+      summary: List worker jobs
+      operationId: listWorkerJobs
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [queued, processing, completed, failed]
+        - name: type
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of worker jobs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../../schemas/system/worker.yaml#/components/schemas/WorkerJob'

@@ -1,0 +1,67 @@
+paths:
+  /channels:
+    get:
+      summary: List all channels
+      operationId: listChannels
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive]
+        - name: type
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of channels
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/channel.yaml#/components/schemas/Channel'
+    
+    post:
+      summary: Create new channel
+      operationId: createChannel
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/channel.yaml#/components/schemas/Channel'
+      responses:
+        '201':
+          description: Channel created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/channel.yaml#/components/schemas/Channel'
+  
+  /channel_products:
+    get:
+      summary: List channel products
+      operationId: listChannelProducts
+      parameters:
+        - name: channel_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, synced, error]
+      responses:
+        '200':
+          description: List of channel products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/channel.yaml#/components/schemas/ChannelProduct'

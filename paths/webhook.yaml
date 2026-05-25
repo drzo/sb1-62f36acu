@@ -1,0 +1,66 @@
+paths:
+  /webhooks:
+    get:
+      summary: List webhooks
+      operationId: listWebhooks
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive]
+        - name: event
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of webhooks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/webhook.yaml#/components/schemas/Webhook'
+
+    post:
+      summary: Create webhook
+      operationId: createWebhook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/webhook.yaml#/components/schemas/Webhook'
+      responses:
+        '201':
+          description: Webhook created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/webhook.yaml#/components/schemas/Webhook'
+
+  /webhook_deliveries:
+    get:
+      summary: List webhook deliveries
+      operationId: listWebhookDeliveries
+      parameters:
+        - name: webhook_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [success, failed]
+      responses:
+        '200':
+          description: List of webhook deliveries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/webhook.yaml#/components/schemas/WebhookDelivery'

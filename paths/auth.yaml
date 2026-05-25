@@ -1,0 +1,35 @@
+paths:
+  /authenticate/make_oauth2_authorization_link:
+    get:
+      summary: Generate OAuth2 authorization URL
+      description: Generates a URL that can be used to start the OAuth2 verification process
+      operationId: getAuthorizeLink
+      parameters:
+        - name: source_id
+          in: query
+          description: Generate an OAuth2 URL for this source
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: channel_id
+          in: query
+          description: Generate an OAuth2 URL for this channel
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: client_id
+          in: query
+          description: Generate an OAuth2 URL for this client
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OAuth2 authorization URL generated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/auth.yaml#/components/schemas/AuthorizeLink'

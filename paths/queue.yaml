@@ -1,0 +1,25 @@
+paths:
+  /queue:
+    get:
+      summary: List queue items
+      operationId: listQueue
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [sync, import, export]
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, processing, completed, failed]
+      responses:
+        '200':
+          description: List of queue items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/queue.yaml#/components/schemas/QueueItem'

@@ -1,0 +1,42 @@
+paths:
+  /export:
+    post:
+      summary: Create export job
+      operationId: createExport
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/export.yaml#/components/schemas/ExportJob'
+      responses:
+        '202':
+          description: Export job created
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/export.yaml#/components/schemas/ExportJob'
+    
+    get:
+      summary: List export jobs
+      operationId: listExports
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [products, orders, customers]
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, processing, completed, failed]
+      responses:
+        '200':
+          description: List of export jobs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/export.yaml#/components/schemas/ExportJob'

@@ -1,0 +1,28 @@
+components:
+  schemas:
+    QueueItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [sync, import, export]
+        priority:
+          type: integer
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        data:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+        started_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time

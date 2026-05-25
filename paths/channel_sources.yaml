@@ -1,0 +1,47 @@
+paths:
+  /channel_sources:
+    get:
+      summary: List channel sources
+      operationId: listChannelSources
+      parameters:
+        - name: channel_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: source_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive]
+      responses:
+        '200':
+          description: List of channel sources
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/channel_sources.yaml#/components/schemas/ChannelSource'
+    
+    post:
+      summary: Create channel source
+      operationId: createChannelSource
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/channel_sources.yaml#/components/schemas/ChannelSource'
+      responses:
+        '201':
+          description: Channel source created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/channel_sources.yaml#/components/schemas/ChannelSource'

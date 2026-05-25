@@ -1,0 +1,73 @@
+paths:
+  /meta_template:
+    get:
+      summary: List meta templates
+      operationId: listMetaTemplates
+      parameters:
+        - name: entity_type
+          in: query
+          schema:
+            type: string
+            enum: [product, customer, channel, source, user]
+      responses:
+        '200':
+          description: List of meta templates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/meta.yaml#/components/schemas/MetaTemplate'
+    
+    post:
+      summary: Create meta template
+      operationId: createMetaTemplate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/meta.yaml#/components/schemas/MetaTemplate'
+      responses:
+        '201':
+          description: Meta template created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/meta.yaml#/components/schemas/MetaTemplate'
+
+  /product_meta:
+    get:
+      summary: Get product metadata
+      operationId: getProductMeta
+      parameters:
+        - name: product_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Product metadata
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/meta.yaml#/components/schemas/Meta'
+    
+    post:
+      summary: Create product metadata
+      operationId: createProductMeta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/meta.yaml#/components/schemas/Meta'
+      responses:
+        '201':
+          description: Product metadata created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/meta.yaml#/components/schemas/Meta'

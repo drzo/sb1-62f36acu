@@ -1,0 +1,59 @@
+components:
+  schemas:
+    WooCommerceConfig:
+      type: object
+      properties:
+        site_url:
+          type: string
+          format: uri
+        consumer_key:
+          type: string
+        consumer_secret:
+          type: string
+        webhook_secret:
+          type: string
+        product_categories:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+        attribute_mapping:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              name:
+                type: string
+              values:
+                type: array
+                items:
+                  type: string
+
+    WooCommerceSync:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        wc_product_id:
+          type: string
+        wc_variation_id:
+          type: string
+        stock2shop_product_id:
+          type: string
+          format: uuid
+        sync_status:
+          type: string
+          enum: [pending, success, error]
+        sync_message:
+          type: string
+        last_sync:
+          type: string
+          format: date-time

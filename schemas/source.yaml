@@ -1,0 +1,48 @@
+components:
+  schemas:
+    Source:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+          enum: [erp, marketplace, custom]
+        status:
+          type: string
+          enum: [active, inactive]
+        config:
+          type: object
+          additionalProperties: true
+        credentials:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    SourceProduct:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        source_id:
+          type: string
+          format: uuid
+        external_id:
+          type: string
+        sync_status:
+          type: string
+          enum: [pending, synced, error]
+        sync_data:
+          type: object
+          additionalProperties: true
+        product:
+          $ref: './product.yaml#/components/schemas/Product'

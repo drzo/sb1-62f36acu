@@ -1,0 +1,61 @@
+paths:
+  /export:
+    post:
+      summary: Create export job
+      operationId: createExport
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/system_operations.yaml#/components/schemas/ExportJob'
+      responses:
+        '202':
+          description: Export job created
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/system_operations.yaml#/components/schemas/ExportJob'
+
+  /import:
+    post:
+      summary: Create import job
+      operationId: createImport
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/system_operations.yaml#/components/schemas/ImportJob'
+      responses:
+        '202':
+          description: Import job created
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/system_operations.yaml#/components/schemas/ImportJob'
+
+  /queue:
+    get:
+      summary: List queue items
+      operationId: listQueue
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [sync, import, export]
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, processing, completed, failed]
+      responses:
+        '200':
+          description: List of queue items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/system_operations.yaml#/components/schemas/QueueItem'

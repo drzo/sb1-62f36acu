@@ -1,0 +1,47 @@
+components:
+  schemas:
+    XeroConfig:
+      type: object
+      properties:
+        tenant_id:
+          type: string
+        client_id:
+          type: string
+        client_secret:
+          type: string
+        refresh_token:
+          type: string
+        webhook_key:
+          type: string
+        settings:
+          type: object
+          properties:
+            tax_type:
+              type: string
+            branding_theme_id:
+              type: string
+            inventory_account_code:
+              type: string
+
+    XeroInvoice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        invoice_number:
+          type: string
+        order_id:
+          type: string
+          format: uuid
+        xero_id:
+          type: string
+        status:
+          type: string
+          enum: [draft, submitted, authorised]
+        sync_status:
+          type: string
+          enum: [pending, synced, error]
+        created_at:
+          type: string
+          format: date-time

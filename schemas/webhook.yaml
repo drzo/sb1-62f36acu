@@ -1,0 +1,58 @@
+components:
+  schemas:
+    Webhook:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        url:
+          type: string
+          format: uri
+        events:
+          type: array
+          items:
+            type: string
+            enum: [product.created, product.updated, order.created, order.updated, inventory.updated]
+        status:
+          type: string
+          enum: [active, inactive]
+        secret:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    WebhookDelivery:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        webhook_id:
+          type: string
+          format: uuid
+        event:
+          type: string
+        payload:
+          type: object
+          additionalProperties: true
+        response:
+          type: object
+          properties:
+            status_code:
+              type: integer
+            headers:
+              type: object
+              additionalProperties: true
+            body:
+              type: string
+        status:
+          type: string
+          enum: [success, failed]
+        created_at:
+          type: string
+          format: date-time

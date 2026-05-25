@@ -1,0 +1,71 @@
+paths:
+  /integrations/woocommerce/setup:
+    post:
+      summary: Configure WooCommerce integration
+      operationId: setupWooCommerceIntegration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../../schemas/integrations/woocommerce.yaml#/components/schemas/WooCommerceConfig'
+      responses:
+        '200':
+          description: WooCommerce integration configured successfully
+
+  /integrations/woocommerce/sync/products:
+    post:
+      summary: Sync products to WooCommerce
+      operationId: syncWooCommerceProducts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                channel_id:
+                  type: string
+                  format: uuid
+                product_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '202':
+          description: Product sync initiated
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../../schemas/integrations/woocommerce.yaml#/components/schemas/WooCommerceSync'
+
+  /integrations/woocommerce/sync/inventory:
+    post:
+      summary: Sync inventory levels to WooCommerce
+      operationId: syncWooCommerceInventory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                channel_id:
+                  type: string
+                  format: uuid
+                updates:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      product_id:
+                        type: string
+                        format: uuid
+                      quantity:
+                        type: integer
+      responses:
+        '200':
+          description: Inventory sync completed successfully

@@ -1,0 +1,80 @@
+paths:
+  /channel_custom_collections:
+    get:
+      summary: List channel collections
+      operationId: listChannelCollections
+      parameters:
+        - name: channel_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of channel collections
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/channel_collections.yaml#/components/schemas/ChannelCollection'
+    
+    post:
+      summary: Create channel collection
+      operationId: createChannelCollection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/channel_collections.yaml#/components/schemas/ChannelCollection'
+      responses:
+        '201':
+          description: Channel collection created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/channel_collections.yaml#/components/schemas/ChannelCollection'
+
+  /channel_collects:
+    get:
+      summary: List channel collects
+      operationId: listChannelCollects
+      parameters:
+        - name: collection_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: product_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of channel collects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/channel_collections.yaml#/components/schemas/ChannelCollect'
+    
+    post:
+      summary: Create channel collect
+      operationId: createChannelCollect
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/channel_collections.yaml#/components/schemas/ChannelCollect'
+      responses:
+        '201':
+          description: Channel collect created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/channel_collections.yaml#/components/schemas/ChannelCollect'

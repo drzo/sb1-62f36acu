@@ -1,0 +1,47 @@
+paths:
+  /storage_images:
+    post:
+      summary: Upload image
+      operationId: uploadImage
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                metadata:
+                  type: object
+                  additionalProperties: true
+      responses:
+        '201':
+          description: Image uploaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../../schemas/system/storage.yaml#/components/schemas/StorageImage'
+    
+    get:
+      summary: List images
+      operationId: listImages
+      parameters:
+        - name: filename
+          in: query
+          schema:
+            type: string
+        - name: mime_type
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of images
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../../schemas/system/storage.yaml#/components/schemas/StorageImage'

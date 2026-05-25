@@ -1,0 +1,62 @@
+paths:
+  /fulfillments:
+    get:
+      summary: List fulfillments
+      operationId: listFulfillments
+      parameters:
+        - name: order_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, processing, shipped, delivered, cancelled]
+      responses:
+        '200':
+          description: List of fulfillments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/fulfillment.yaml#/components/schemas/Fulfillment'
+
+    post:
+      summary: Create fulfillment
+      operationId: createFulfillment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/fulfillment.yaml#/components/schemas/Fulfillment'
+      responses:
+        '201':
+          description: Fulfillment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/fulfillment.yaml#/components/schemas/Fulfillment'
+
+  /fulfillment_services:
+    get:
+      summary: List fulfillment services
+      operationId: listFulfillmentServices
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive]
+      responses:
+        '200':
+          description: List of fulfillment services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/fulfillment.yaml#/components/schemas/FulfillmentService'

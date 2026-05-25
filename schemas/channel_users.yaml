@@ -1,0 +1,28 @@
+components:
+  schemas:
+    ChannelUser:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        role:
+          type: string
+          enum: [admin, editor, viewer]
+        permissions:
+          type: array
+          items:
+            type: string
+            enum: [manage_products, manage_orders, manage_settings, view_reports]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time

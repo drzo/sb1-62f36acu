@@ -1,0 +1,73 @@
+paths:
+  /flags:
+    get:
+      summary: List feature flags
+      operationId: listFlags
+      responses:
+        '200':
+          description: List of feature flags
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../../schemas/system/settings.yaml#/components/schemas/Flag'
+    
+    post:
+      summary: Create feature flag
+      operationId: createFlag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../../schemas/system/settings.yaml#/components/schemas/Flag'
+      responses:
+        '201':
+          description: Feature flag created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../../schemas/system/settings.yaml#/components/schemas/Flag'
+
+  /settings:
+    get:
+      summary: List settings
+      operationId: listSettings
+      parameters:
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [system, user, channel]
+        - name: scope_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of settings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../../schemas/system/settings.yaml#/components/schemas/Setting'
+    
+    post:
+      summary: Create setting
+      operationId: createSetting
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../../schemas/system/settings.yaml#/components/schemas/Setting'
+      responses:
+        '201':
+          description: Setting created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../../schemas/system/settings.yaml#/components/schemas/Setting'

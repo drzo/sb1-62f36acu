@@ -1,0 +1,43 @@
+paths:
+  /customer_users:
+    get:
+      summary: List customer users
+      operationId: listCustomerUsers
+      parameters:
+        - name: customer_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive]
+      responses:
+        '200':
+          description: List of customer users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/customer_users.yaml#/components/schemas/CustomerUser'
+    
+    post:
+      summary: Create customer user
+      operationId: createCustomerUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/customer_users.yaml#/components/schemas/CustomerUser'
+      responses:
+        '201':
+          description: Customer user created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/customer_users.yaml#/components/schemas/CustomerUser'

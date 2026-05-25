@@ -1,0 +1,46 @@
+components:
+  schemas:
+    YMMConfig:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        makes:
+          type: array
+          items:
+            $ref: '#/components/schemas/YMMMake'
+        models:
+          type: array
+          items:
+            $ref: '#/components/schemas/YMMModel'
+        years:
+          type: array
+          items:
+            type: integer
+
+    YMMMake:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        models:
+          type: array
+          items:
+            type: string
+            format: uuid
+
+    YMMModel:
+      type: object
+      properties:
+        id:
+          type: string
+        make_id:
+          type: string
+        name:
+          type: string
+        years:
+          type: array
+          items:
+            type: integer

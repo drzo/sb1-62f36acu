@@ -1,0 +1,35 @@
+components:
+  schemas:
+    Route:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        path:
+          type: string
+        method:
+          type: string
+          enum: [GET, POST, PUT, DELETE]
+        handler:
+          type: string
+        middleware:
+          type: array
+          items:
+            type: string
+        rate_limit:
+          type: object
+          properties:
+            requests:
+              type: integer
+            period:
+              type: integer
+        auth_required:
+          type: boolean
+        permissions:
+          type: array
+          items:
+            type: string
+        created_at:
+          type: string
+          format: date-time

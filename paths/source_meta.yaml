@@ -1,0 +1,36 @@
+paths:
+  /source_meta:
+    get:
+      summary: Get source metadata
+      operationId: getSourceMeta
+      parameters:
+        - name: source_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Source metadata
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/source_meta.yaml#/components/schemas/SourceMeta'
+    
+    post:
+      summary: Create source metadata
+      operationId: createSourceMeta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/source_meta.yaml#/components/schemas/SourceMeta'
+      responses:
+        '201':
+          description: Source metadata created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/source_meta.yaml#/components/schemas/SourceMeta'

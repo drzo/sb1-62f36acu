@@ -1,0 +1,26 @@
+paths:
+  /source_customers:
+    get:
+      summary: List source customers
+      operationId: listSourceCustomers
+      parameters:
+        - name: source_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: sync_status
+          in: query
+          schema:
+            type: string
+            enum: [pending, synced, error]
+      responses:
+        '200':
+          description: List of source customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/source_customers.yaml#/components/schemas/SourceCustomer'

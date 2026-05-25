@@ -1,0 +1,50 @@
+components:
+  schemas:
+    ChannelCollection:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        handle:
+          type: string
+        published:
+          type: boolean
+        sort_order:
+          type: string
+          enum: [manual, alpha-asc, alpha-desc, price-asc, price-desc]
+        products:
+          type: array
+          items:
+            $ref: './product.yaml#/components/schemas/Product'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    ChannelCollect:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        collection_id:
+          type: string
+          format: uuid
+        product_id:
+          type: string
+          format: uuid
+        position:
+          type: integer
+        created_at:
+          type: string
+          format: date-time

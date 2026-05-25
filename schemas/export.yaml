@@ -1,0 +1,29 @@
+components:
+  schemas:
+    ExportJob:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [products, orders, customers]
+        format:
+          type: string
+          enum: [csv, json, xml]
+        filters:
+          type: object
+          additionalProperties: true
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        url:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time

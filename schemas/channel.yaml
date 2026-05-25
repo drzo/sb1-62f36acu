@@ -1,0 +1,46 @@
+components:
+  schemas:
+    Channel:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+          enum: [shopify, magento, woocommerce, custom]
+        status:
+          type: string
+          enum: [active, inactive]
+        config:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    
+    ChannelProduct:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        source_product_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, synced, error]
+        external_id:
+          type: string
+        sync_data:
+          type: object
+          additionalProperties: true

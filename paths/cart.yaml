@@ -1,0 +1,47 @@
+paths:
+  /cart:
+    get:
+      summary: Get current cart
+      operationId: getCart
+      responses:
+        '200':
+          description: Current cart details
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/cart.yaml#/components/schemas/Cart'
+    
+    post:
+      summary: Create new cart
+      operationId: createCart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/cart.yaml#/components/schemas/Cart'
+      responses:
+        '201':
+          description: Cart created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/cart.yaml#/components/schemas/Cart'
+  
+  /cart/items:
+    post:
+      summary: Add item to cart
+      operationId: addCartItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/cart.yaml#/components/schemas/CartItem'
+      responses:
+        '200':
+          description: Item added to cart
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/cart.yaml#/components/schemas/Cart'

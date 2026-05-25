@@ -1,0 +1,68 @@
+paths:
+  /sources:
+    get:
+      summary: List sources
+      operationId: listSources
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [erp, marketplace, custom]
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive]
+      responses:
+        '200':
+          description: List of sources
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/source.yaml#/components/schemas/Source'
+
+    post:
+      summary: Create source
+      operationId: createSource
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/source.yaml#/components/schemas/Source'
+      responses:
+        '201':
+          description: Source created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/source.yaml#/components/schemas/Source'
+
+  /source_products:
+    get:
+      summary: List source products
+      operationId: listSourceProducts
+      parameters:
+        - name: source_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: sync_status
+          in: query
+          schema:
+            type: string
+            enum: [pending, synced, error]
+      responses:
+        '200':
+          description: List of source products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/source.yaml#/components/schemas/SourceProduct'

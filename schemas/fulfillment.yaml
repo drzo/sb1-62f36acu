@@ -1,0 +1,59 @@
+components:
+  schemas:
+    Fulfillment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        order_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, processing, shipped, delivered, cancelled]
+        tracking_number:
+          type: string
+        carrier:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FulfillmentItem'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    FulfillmentItem:
+      type: object
+      properties:
+        product_id:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          minimum: 1
+        order_item_id:
+          type: string
+          format: uuid
+
+    FulfillmentService:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+          enum: [internal, third_party]
+        config:
+          type: object
+          additionalProperties: true
+        status:
+          type: string
+          enum: [active, inactive]

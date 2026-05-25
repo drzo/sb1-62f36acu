@@ -1,0 +1,67 @@
+paths:
+  /customers:
+    get:
+      summary: List customers
+      operationId: listCustomers
+      parameters:
+        - name: email
+          in: query
+          schema:
+            type: string
+            format: email
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: List of customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/customer.yaml#/components/schemas/Customer'
+    
+    post:
+      summary: Create new customer
+      operationId: createCustomer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/customer.yaml#/components/schemas/Customer'
+      responses:
+        '201':
+          description: Customer created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/customer.yaml#/components/schemas/Customer'
+  
+  /customers/{id}:
+    get:
+      summary: Get customer by ID
+      operationId: getCustomer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Customer details
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/customer.yaml#/components/schemas/Customer'

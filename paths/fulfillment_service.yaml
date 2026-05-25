@@ -1,0 +1,56 @@
+paths:
+  /fulfillment_services:
+    get:
+      summary: List fulfillment services
+      operationId: listFulfillmentServices
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive]
+      responses:
+        '200':
+          description: List of fulfillment services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/fulfillment_service.yaml#/components/schemas/FulfillmentService'
+    
+    post:
+      summary: Create fulfillment service
+      operationId: createFulfillmentService
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/fulfillment_service.yaml#/components/schemas/FulfillmentService'
+      responses:
+        '201':
+          description: Fulfillment service created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/fulfillment_service.yaml#/components/schemas/FulfillmentService'
+
+  /fulfillment_service_meta:
+    get:
+      summary: Get fulfillment service metadata
+      operationId: getFulfillmentServiceMeta
+      parameters:
+        - name: service_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Fulfillment service metadata
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/fulfillment_service.yaml#/components/schemas/FulfillmentServiceMeta'

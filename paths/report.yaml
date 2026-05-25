@@ -1,0 +1,81 @@
+paths:
+  /reports:
+    get:
+      summary: List reports
+      operationId: listReports
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [sales, inventory, fulfillment, sync]
+      responses:
+        '200':
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/report.yaml#/components/schemas/Report'
+
+    post:
+      summary: Create report
+      operationId: createReport
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/report.yaml#/components/schemas/Report'
+      responses:
+        '201':
+          description: Report created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/report.yaml#/components/schemas/Report'
+
+  /reports/{id}/generate:
+    post:
+      summary: Generate report
+      operationId: generateReport
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '202':
+          description: Report generation started
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/report.yaml#/components/schemas/ReportResult'
+
+  /report-results:
+    get:
+      summary: List report results
+      operationId: listReportResults
+      parameters:
+        - name: report_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, processing, completed, failed]
+      responses:
+        '200':
+          description: List of report results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/report.yaml#/components/schemas/ReportResult'

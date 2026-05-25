@@ -1,0 +1,53 @@
+paths:
+  /audit/{type}/{type_id}:
+    get:
+      summary: List audit events by type
+      description: Retrieve audit events for a specific type and ID
+      operationId: getAudits
+      parameters:
+        - name: type
+          in: path
+          description: Audit type identifier
+          required: true
+          schema:
+            type: integer
+        - name: type_id
+          in: path
+          description: Type-specific identifier
+          required: true
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          description: Maximum number of results to return
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: List of audit events
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/audit.yaml#/components/schemas/SystemAudits'
+  
+  /audit:
+    get:
+      summary: Get audit by storage code
+      description: Retrieve audit events for a specific storage code
+      operationId: getAudit
+      parameters:
+        - name: storage_code
+          in: query
+          description: Storage code to fetch audit for
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Audit events for the storage code
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/audit.yaml#/components/schemas/SystemAudits'

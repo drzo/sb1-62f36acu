@@ -1,0 +1,55 @@
+paths:
+  /xero/setup:
+    post:
+      summary: Configure Xero integration
+      operationId: setupXeroIntegration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../../schemas/integrations/xero.yaml#/components/schemas/XeroConfig'
+      responses:
+        '200':
+          description: Xero integration configured successfully
+
+  /xero/sync/invoices:
+    post:
+      summary: Sync invoices to Xero
+      operationId: syncXeroInvoices
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                order_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '202':
+          description: Invoice sync initiated
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../../schemas/integrations/xero.yaml#/components/schemas/XeroInvoice'
+
+  /xero/webhooks:
+    post:
+      summary: Handle Xero webhook events
+      operationId: handleXeroWebhook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Webhook processed successfully

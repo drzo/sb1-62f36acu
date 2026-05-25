@@ -1,0 +1,17 @@
+components:
+  schemas:
+    RoleUser:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        role_id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time

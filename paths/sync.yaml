@@ -1,0 +1,52 @@
+paths:
+  /sync_errors:
+    get:
+      summary: List sync errors
+      operationId: listSyncErrors
+      parameters:
+        - name: entity_type
+          in: query
+          schema:
+            type: string
+            enum: [product, order, customer]
+        - name: entity_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of sync errors
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/sync.yaml#/components/schemas/SyncError'
+
+  /sync/products:
+    post:
+      summary: Trigger product sync
+      operationId: syncProducts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                product_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+                channel_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '202':
+          description: Sync job initiated
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/sync.yaml#/components/schemas/SyncJob'

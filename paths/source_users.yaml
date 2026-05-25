@@ -1,0 +1,38 @@
+paths:
+  /source_users:
+    get:
+      summary: List source users
+      operationId: listSourceUsers
+      parameters:
+        - name: source_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of source users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/source_users.yaml#/components/schemas/SourceUser'
+    
+    post:
+      summary: Create source user
+      operationId: createSourceUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/source_users.yaml#/components/schemas/SourceUser'
+      responses:
+        '201':
+          description: Source user created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/source_users.yaml#/components/schemas/SourceUser'

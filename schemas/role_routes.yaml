@@ -1,0 +1,22 @@
+components:
+  schemas:
+    RoleRoute:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        role_id:
+          type: string
+          format: uuid
+        route_id:
+          type: string
+          format: uuid
+        permissions:
+          type: array
+          items:
+            type: string
+            enum: [read, write, delete]
+        created_at:
+          type: string
+          format: date-time

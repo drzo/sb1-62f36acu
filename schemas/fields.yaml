@@ -1,0 +1,41 @@
+components:
+  schemas:
+    Field:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        code:
+          type: string
+        entity_type:
+          type: string
+          enum: [product, order, customer]
+        field_type:
+          type: string
+          enum: [string, number, boolean, date, object, array]
+        required:
+          type: boolean
+        validation:
+          type: object
+          properties:
+            pattern:
+              type: string
+            min:
+              type: number
+            max:
+              type: number
+            enum:
+              type: array
+              items:
+                type: string
+        default_value:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time

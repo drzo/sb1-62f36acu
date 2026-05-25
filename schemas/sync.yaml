@@ -1,0 +1,45 @@
+components:
+  schemas:
+    SyncError:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        entity_type:
+          type: string
+          enum: [product, order, customer]
+        entity_id:
+          type: string
+          format: uuid
+        error_message:
+          type: string
+        error_code:
+          type: string
+        stack_trace:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    SyncJob:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        total_items:
+          type: integer
+        processed_items:
+          type: integer
+        failed_items:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time

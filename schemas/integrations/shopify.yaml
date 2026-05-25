@@ -1,0 +1,52 @@
+components:
+  schemas:
+    ShopifyConfig:
+      type: object
+      properties:
+        shop_url:
+          type: string
+          format: uri
+        access_token:
+          type: string
+        webhook_secret:
+          type: string
+        location_id:
+          type: string
+        inventory_management:
+          type: string
+          enum: [shopify, stock2shop]
+        price_list:
+          type: string
+        collection_mapping:
+          type: object
+          additionalProperties:
+            type: string
+        metafield_mapping:
+          type: object
+          additionalProperties:
+            type: string
+
+    ShopifySync:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        shopify_product_id:
+          type: string
+        shopify_variant_id:
+          type: string
+        stock2shop_product_id:
+          type: string
+          format: uuid
+        sync_status:
+          type: string
+          enum: [pending, success, error]
+        sync_message:
+          type: string
+        last_sync:
+          type: string
+          format: date-time

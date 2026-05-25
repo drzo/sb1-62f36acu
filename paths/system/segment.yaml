@@ -1,0 +1,37 @@
+paths:
+  /segments:
+    get:
+      summary: List segments
+      operationId: listSegments
+      parameters:
+        - name: entity_type
+          in: query
+          schema:
+            type: string
+            enum: [product, customer]
+      responses:
+        '200':
+          description: List of segments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../../schemas/system/segment.yaml#/components/schemas/Segment'
+    
+    post:
+      summary: Create segment
+      operationId: createSegment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../../schemas/system/segment.yaml#/components/schemas/Segment'
+      responses:
+        '201':
+          description: Segment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../../schemas/system/segment.yaml#/components/schemas/Segment'

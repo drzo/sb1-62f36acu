@@ -1,0 +1,37 @@
+paths:
+  /fields:
+    get:
+      summary: List custom fields
+      operationId: listFields
+      parameters:
+        - name: entity_type
+          in: query
+          schema:
+            type: string
+            enum: [product, order, customer]
+      responses:
+        '200':
+          description: List of custom fields
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/fields.yaml#/components/schemas/Field'
+    
+    post:
+      summary: Create custom field
+      operationId: createField
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/fields.yaml#/components/schemas/Field'
+      responses:
+        '201':
+          description: Custom field created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/fields.yaml#/components/schemas/Field'

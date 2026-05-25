@@ -1,0 +1,43 @@
+paths:
+  /channel_webhooks:
+    get:
+      summary: List channel webhooks
+      operationId: listChannelWebhooks
+      parameters:
+        - name: channel_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive]
+      responses:
+        '200':
+          description: List of channel webhooks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/channel_webhooks.yaml#/components/schemas/ChannelWebhook'
+    
+    post:
+      summary: Create channel webhook
+      operationId: createChannelWebhook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/channel_webhooks.yaml#/components/schemas/ChannelWebhook'
+      responses:
+        '201':
+          description: Channel webhook created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/channel_webhooks.yaml#/components/schemas/ChannelWebhook'

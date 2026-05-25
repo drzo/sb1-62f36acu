@@ -1,0 +1,57 @@
+components:
+  schemas:
+    MagentoConfig:
+      type: object
+      properties:
+        base_url:
+          type: string
+          format: uri
+        access_token:
+          type: string
+        store_code:
+          type: string
+        website_id:
+          type: string
+        inventory_source:
+          type: string
+        attribute_set_id:
+          type: string
+        category_mapping:
+          type: object
+          additionalProperties:
+            type: string
+        attribute_mapping:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              code:
+                type: string
+              scope:
+                type: string
+                enum: [global, website, store]
+
+    MagentoSync:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        magento_product_id:
+          type: string
+        magento_sku:
+          type: string
+        stock2shop_product_id:
+          type: string
+          format: uuid
+        sync_status:
+          type: string
+          enum: [pending, success, error]
+        sync_message:
+          type: string
+        last_sync:
+          type: string
+          format: date-time

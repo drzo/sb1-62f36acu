@@ -1,0 +1,58 @@
+components:
+  schemas:
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [info, warning, error, success]
+        title:
+          type: string
+        message:
+          type: string
+        user_id:
+          type: string
+          format: uuid
+        read:
+          type: boolean
+        data:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+        read_at:
+          type: string
+          format: date-time
+
+    Log:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        level:
+          type: string
+          enum: [debug, info, warning, error]
+        message:
+          type: string
+        context:
+          type: object
+          properties:
+            service:
+              type: string
+            trace_id:
+              type: string
+            entity_type:
+              type: string
+            entity_id:
+              type: string
+        metadata:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time

@@ -1,0 +1,55 @@
+components:
+  schemas:
+    BigCommerceConfig:
+      type: object
+      properties:
+        store_hash:
+          type: string
+        access_token:
+          type: string
+        client_id:
+          type: string
+        client_secret:
+          type: string
+        webhook_secret:
+          type: string
+        price_list_id:
+          type: string
+        category_mapping:
+          type: object
+          additionalProperties:
+            type: string
+        custom_fields:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              name:
+                type: string
+              value:
+                type: string
+
+    BigCommerceSync:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        bc_product_id:
+          type: string
+        bc_sku:
+          type: string
+        stock2shop_product_id:
+          type: string
+          format: uuid
+        sync_status:
+          type: string
+          enum: [pending, success, error]
+        sync_message:
+          type: string
+        last_sync:
+          type: string
+          format: date-time

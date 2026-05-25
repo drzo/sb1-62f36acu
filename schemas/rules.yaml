@@ -1,0 +1,82 @@
+components:
+  schemas:
+    Rule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        entity_type:
+          type: string
+          enum: [product, order, customer]
+        conditions:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleCondition'
+        actions:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleAction'
+        priority:
+          type: integer
+        status:
+          type: string
+          enum: [active, inactive]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    RuleCondition:
+      type: object
+      properties:
+        field:
+          type: string
+        operator:
+          type: string
+          enum: [eq, neq, gt, lt, gte, lte, in, nin, exists, regex]
+        value:
+          type: object
+
+    RuleAction:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [update_field, send_notification, create_task]
+        config:
+          type: object
+          additionalProperties: true
+
+    RuleLookup:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        rule_id:
+          type: string
+          format: uuid
+        entity_id:
+          type: string
+          format: uuid
+        matched_at:
+          type: string
+          format: date-time
+        actions_executed:
+          type: array
+          items:
+            type: object
+            properties:
+              action_type:
+                type: string
+              status:
+                type: string
+              result:
+                type: object

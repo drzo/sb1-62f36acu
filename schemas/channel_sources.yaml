@@ -1,0 +1,44 @@
+components:
+  schemas:
+    ChannelSource:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        channel_id:
+          type: string
+          format: uuid
+        source_id:
+          type: string
+          format: uuid
+        mapping_rules:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              transform:
+                type: string
+              target_field:
+                type: string
+        sync_schedule:
+          type: object
+          properties:
+            frequency:
+              type: string
+              enum: [hourly, daily, weekly]
+            time:
+              type: string
+              format: time
+            day:
+              type: integer
+              minimum: 1
+              maximum: 7
+        status:
+          type: string
+          enum: [active, inactive]
+        created_at:
+          type: string
+          format: date-time

@@ -1,0 +1,30 @@
+components:
+  schemas:
+    Log:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        level:
+          type: string
+          enum: [debug, info, warning, error]
+        message:
+          type: string
+        context:
+          type: object
+          properties:
+            service:
+              type: string
+            trace_id:
+              type: string
+            entity_type:
+              type: string
+            entity_id:
+              type: string
+        metadata:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time

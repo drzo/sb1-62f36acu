@@ -1,0 +1,43 @@
+paths:
+  /channel_users:
+    get:
+      summary: List channel users
+      operationId: listChannelUsers
+      parameters:
+        - name: channel_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: role
+          in: query
+          schema:
+            type: string
+            enum: [admin, editor, viewer]
+      responses:
+        '200':
+          description: List of channel users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/channel_users.yaml#/components/schemas/ChannelUser'
+    
+    post:
+      summary: Add channel user
+      operationId: addChannelUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/channel_users.yaml#/components/schemas/ChannelUser'
+      responses:
+        '201':
+          description: Channel user added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/channel_users.yaml#/components/schemas/ChannelUser'

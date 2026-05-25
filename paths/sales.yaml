@@ -1,0 +1,84 @@
+paths:
+  /salesrules:
+    get:
+      summary: List sales rules
+      operationId: listSalesRules
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [cart_price, catalog_price]
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive]
+      responses:
+        '200':
+          description: List of sales rules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/sales.yaml#/components/schemas/SalesRule'
+    
+    post:
+      summary: Create sales rule
+      operationId: createSalesRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/sales.yaml#/components/schemas/SalesRule'
+      responses:
+        '201':
+          description: Sales rule created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/sales.yaml#/components/schemas/SalesRule'
+
+  /salesrulecoupons:
+    get:
+      summary: List sales rule coupons
+      operationId: listSalesRuleCoupons
+      parameters:
+        - name: sales_rule_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive]
+      responses:
+        '200':
+          description: List of sales rule coupons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/sales.yaml#/components/schemas/SalesRuleCoupon'
+    
+    post:
+      summary: Create sales rule coupon
+      operationId: createSalesRuleCoupon
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/sales.yaml#/components/schemas/SalesRuleCoupon'
+      responses:
+        '201':
+          description: Sales rule coupon created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/sales.yaml#/components/schemas/SalesRuleCoupon'

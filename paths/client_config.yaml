@@ -1,0 +1,64 @@
+paths:
+  /client_meta:
+    get:
+      summary: Get client metadata
+      operationId: getClientMeta
+      parameters:
+        - name: client_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Client metadata
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/client_config.yaml#/components/schemas/ClientMeta'
+
+  /config:
+    get:
+      summary: Get system configuration
+      operationId: getConfig
+      parameters:
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [system, client, channel]
+      responses:
+        '200':
+          description: System configuration
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/client_config.yaml#/components/schemas/Config'
+
+  /connectors:
+    get:
+      summary: List available connectors
+      operationId: listConnectors
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [erp, ecommerce, marketplace]
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive]
+      responses:
+        '200':
+          description: List of connectors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/client_config.yaml#/components/schemas/Connector'

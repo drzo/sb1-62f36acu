@@ -1,0 +1,38 @@
+paths:
+  /images:
+    get:
+      summary: List images
+      operationId: listImages
+      responses:
+        '200':
+          description: List of images
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../schemas/images.yaml#/components/schemas/Image'
+    
+    post:
+      summary: Upload image
+      operationId: uploadImage
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                metadata:
+                  type: object
+                  additionalProperties: true
+      responses:
+        '201':
+          description: Image uploaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/images.yaml#/components/schemas/Image'
